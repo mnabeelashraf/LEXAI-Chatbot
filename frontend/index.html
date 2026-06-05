@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>LexAI - Pakistani Legal Assistant</title>
+  <link rel="stylesheet" href="style.css" />
+  <!-- Font Awesome for icons -->
+  <link rel="stylesheet" 
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"/>
+</head>
+<body>
+
+  <div class="layout">
+
+    <!-- ═══════════════════════════════════════ -->
+    <!-- SIDEBAR -->
+    <!-- ═══════════════════════════════════════ -->
+    <div class="sidebar" id="sidebar">
+
+      <div class="sidebar-header">
+        <div class="logo">
+          <span class="logo-icon">⚖️</span>
+          <span class="logo-text">LexAI</span>
+        </div>
+        <p class="logo-subtitle">Pakistani Legal Assistant</p>
+      </div>
+
+      <div class="sidebar-actions">
+        <button class="btn-new-chat" onclick="startNewChat()">
+          <i class="fas fa-plus"></i> New Chat
+        </button>
+      </div>
+
+      <div class="chat-list-label">Recent Chats</div>
+      <div id="chatList" class="chat-list"></div>
+
+      <div class="sidebar-footer">
+        <button class="btn-theme" onclick="toggleDarkMode()">
+          <i class="fas fa-moon" id="themeIcon"></i>
+          <span id="themeText">Dark Mode</span>
+        </button>
+        <div class="version-info">LexAI v1.0.0</div>
+      </div>
+
+    </div>
+
+    <!-- ═══════════════════════════════════════ -->
+    <!-- MAIN CHAT AREA -->
+    <!-- ═══════════════════════════════════════ -->
+    <div class="main">
+
+      <!-- Top Bar -->
+      <div class="topbar">
+        <button class="btn-sidebar-toggle" onclick="toggleSidebar()">
+          <i class="fas fa-bars"></i>
+        </button>
+        <div class="topbar-title">
+          <span id="currentChatName">New Chat</span>
+        </div>
+        <div class="topbar-status">
+          <span class="status-dot" id="statusDot"></span>
+          <span id="statusText">Connecting...</span>
+        </div>
+      </div>
+
+      <!-- Chat Messages -->
+      <div id="chatbox" class="chatbox">
+        <!-- Welcome message shown when no messages -->
+        <div class="welcome-screen" id="welcomeScreen">
+          <div class="welcome-icon">⚖️</div>
+          <h2>Welcome to LexAI</h2>
+          <p>Your Pakistani Legal Assistant</p>
+          <p class="welcome-sub">Ask me about Pakistani laws, rights, and legal procedures.</p>
+          
+          <div class="suggestion-chips">
+            <div class="chip-label">Try asking:</div>
+            <button class="chip" onclick="useChip(this)">
+              What are my rights as an employee?
+            </button>
+            <button class="chip" onclick="useChip(this)">
+              What is the punishment for cybercrime in Pakistan?
+            </button>
+            <button class="chip" onclick="useChip(this)">
+              How to file a family court case?
+            </button>
+            <button class="chip" onclick="useChip(this)">
+              What does the Constitution say about fundamental rights?
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Sources Panel (Hidden by default) -->
+      <div class="sources-panel" id="sourcesPanel" style="display:none;">
+        <div class="sources-header">
+          <span>📚 Sources Used</span>
+          <button onclick="closeSources()">✕</button>
+        </div>
+        <div id="sourcesList"></div>
+      </div>
+
+      <!-- Input Area -->
+      <div class="input-area">
+        <div class="input-wrapper">
+          <textarea 
+            id="userInput" 
+            rows="1" 
+            placeholder="Ask a legal question... (Press Enter to send, Shift+Enter for new line)"
+          ></textarea>
+          <button class="btn-send" onclick="sendMessage()" id="sendBtn">
+            <i class="fas fa-paper-plane"></i>
+          </button>
+        </div>
+        <div class="input-disclaimer">
+          ⚠️ LexAI provides general legal information only. 
+          Always consult a qualified lawyer for legal advice.
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

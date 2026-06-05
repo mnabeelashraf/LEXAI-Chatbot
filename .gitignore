@@ -1,0 +1,59 @@
+# ═══════════════════════════════════════
+# LexAI - .gitignore
+# ═══════════════════════════════════════
+
+# ─── Python ───────────────────────────
+__pycache__/
+*.py[cod]
+*$py.class
+*.pyc
+*.pyo
+*.pyd
+.Python
+
+# ─── Virtual Environment ──────────────
+venv/
+env/
+ENV/
+.venv/
+
+# ─── Environment Variables ────────────
+.env
+.env.local
+.env.production
+*.env
+
+# ─── VS Code ──────────────────────────
+.vscode/
+*.code-workspace
+
+
+# ─── ChromaDB (Too Large for GitHub) ──
+legal_docs_chromadb_v4/
+legal_docs_chormadb_v3/
+legal_docs_chormadb_v4/
+*.sqlite3
+
+# ─── PDF Documents (Too Large) ────────
+Docs/
+*.pdf
+
+# ─── OS Files ─────────────────────────
+.DS_Store
+.DS_Store?
+Thumbs.db
+thumbs.db
+Desktop.ini
+ehthumbs.db
+
+# ─── Logs ─────────────────────────────
+*.log
+logs/
+
+# ─── Misc ─────────────────────────────
+*.zip
+*.tar.gz
+*.rar
+dist/
+build/
+*.egg-info/
