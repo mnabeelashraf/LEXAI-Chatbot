@@ -77,7 +77,7 @@ Pakistani legal documents to provide accurate, cited answers in plain English.
 ### 1. Clone the Repository
 
 ```bash
-git clone https://github.com/YOURUSERNAME/lexai-chatbot.git
+git clone https://github.com/mnabeelashraf/LEXAI-Chatbot.git
 cd lexai-chatbot
 
 2. Create Virtual Environment
